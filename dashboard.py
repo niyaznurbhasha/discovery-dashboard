@@ -161,7 +161,10 @@ def serve(port: int = 5111):
             body = _json.dumps(data).encode()
             self.send_response(code)
             self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
+            # Only allow same-origin requests (localhost)
+            origin = self.headers.get("Origin", "")
+            if origin.startswith("http://localhost:") or origin.startswith("http://127.0.0.1:"):
+                self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)

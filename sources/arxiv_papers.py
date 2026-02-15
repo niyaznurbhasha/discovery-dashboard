@@ -5,6 +5,7 @@ import time as _time
 from datetime import datetime, timedelta, timezone
 from typing import List
 from xml.etree import ElementTree
+from xml.etree.ElementTree import ParseError
 
 import requests
 
@@ -76,7 +77,14 @@ def fetch(topic: Topic, max_results: int = 80) -> List[dict]:
             log.warning("arXiv fetch failed (start=%d): %s", start, e)
             break
 
-        root = ElementTree.fromstring(resp.content)
+        # Parse XML safely — disable entity expansion to prevent XXE attacks
+        parser = ElementTree.XMLParser()
+        parser.entity = {}  # reject all entity declarations
+        try:
+            root = ElementTree.fromstring(resp.content, parser=parser)
+        except (ParseError, ElementTree.ParseError) as e:
+            log.warning("arXiv XML parse failed (start=%d): %s", start, e)
+            break
         entries = root.findall("atom:entry", ATOM_NS)
 
         if not entries:

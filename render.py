@@ -9,11 +9,19 @@ Features:
 
 import html
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List
 
 from config import TOPICS
+
+_HEX_COLOR_RE = re.compile(r'^#[0-9a-fA-F]{3,8}$')
+
+
+def _safe_color(color: str, fallback: str = "#475569") -> str:
+    """Validate that a color value is a safe hex code."""
+    return color if _HEX_COLOR_RE.match(color) else fallback
 
 OUTPUT_DIR = Path(__file__).parent / "output"
 
@@ -110,7 +118,7 @@ def render(all_results: Dict[str, List[dict]], output_path: Path = None) -> Path
 
     # Build JS constants for topics
     topic_labels_js = json.dumps({slug: label for slug, (label, _) in topic_meta.items()})
-    topic_colors_js = json.dumps({slug: color for slug, (_, color) in topic_meta.items()})
+    topic_colors_js = json.dumps({slug: _safe_color(color) for slug, (_, color) in topic_meta.items()})
     topic_slugs_js = json.dumps(list(topic_meta.keys()))
 
     # Build category tooltip
@@ -250,7 +258,7 @@ tr:hover .desc {{ max-height: 40px; opacity: 1; }}
 
 <script>
 const DATA = {data_js};
-const COLORS = {json.dumps(SOURCE_COLORS)};
+const COLORS = {json.dumps({k: _safe_color(v) for k, v in SOURCE_COLORS.items()})};
 const TIME_MS = {{today:864e5,week:6048e5,month:2592e6,"3months":7776e6,"6months":15552e6,year:31536e6,all:Infinity}};
 const TOPIC_LABELS = {topic_labels_js};
 const TOPIC_COLORS = {topic_colors_js};

@@ -19,7 +19,7 @@ def fetch(topic: Topic, max_results: int = 60) -> List[dict]:
     client_id = os.environ.get(REDDIT_CLIENT_ID_ENV)
     client_secret = os.environ.get(REDDIT_CLIENT_SECRET_ENV)
     if not client_id or not client_secret:
-        log.info("Reddit credentials not set (%s, %s) — skipping", REDDIT_CLIENT_ID_ENV, REDDIT_CLIENT_SECRET_ENV)
+        log.info("Reddit credentials not set — skipping (see .env.example)")
         return []
 
     try:

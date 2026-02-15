@@ -1,20 +1,31 @@
 # Discovery Dashboard
 
-A personal discovery engine that finds trending repos, models, datasets, and papers across your interests. Edit one config file, run one command, and get a filterable HTML dashboard.
+Find trending repos, models, datasets, and papers across your interests — automatically.
 
-![Dashboard Preview](docs/preview.png)
+Edit one file with your topics, run one script, get a filterable dashboard in your browser.
 
-## Quick Start
+---
 
-**1. Clone and install:**
+## How to Use
 
-```bash
-git clone https://github.com/YOUR_USERNAME/discovery-dashboard.git
-cd discovery-dashboard
-pip install -r requirements.txt
+### 1. Download
+
+Click the green **Code** button above → **Download ZIP** → unzip the folder.
+
+### 2. Pick your topics
+
+Open `topics.toml` in any text editor (Notepad, TextEdit, VS Code — anything works). You'll see example topics like this:
+
+```toml
+[[topics]]
+name = "AI/ML Tools"
+keywords = [
+    "RAG", "retrieval augmented generation", "vector database",
+    "LangChain", "agent framework", "fine-tuning", "LoRA",
+]
 ```
 
-**2. Pick your topics** — open `topics.toml` and edit it:
+Change these to whatever you're interested in. Delete the examples, add your own. Each `[[topics]]` block becomes a tab in your dashboard. For example:
 
 ```toml
 [[topics]]
@@ -23,72 +34,103 @@ keywords = [
     "robot learning", "reinforcement learning", "sim-to-real",
     "manipulation", "navigation", "embodied AI",
 ]
-```
 
-That's it. Add as many `[[topics]]` blocks as you want (3-6 is the sweet spot).
-
-**3. Run it:**
-
-```bash
-python dashboard.py
-```
-
-Open `output/dashboard.html` in your browser.
-
-## What You Get
-
-- **10 sources** searched automatically: GitHub, HuggingFace (models/datasets/spaces), HF Daily Papers, Semantic Scholar, Hacker News, Civitai, Dev.to, RSS feeds (AI blogs), arXiv, and Reddit
-- **Smart scoring** — results ranked by keyword relevance, popularity (stars/downloads), and recency
-- **Filter by topic, time range, or source** — all client-side, instant
-- **Watchlist** — bookmark items, add notes and tags, export as JSONL
-- **Weekly digest** — auto-generated plain English summary of what's new
-- **Refresh button** — fetch fresh data once per day from the dashboard itself
-
-## Topics Config
-
-The file `topics.toml` controls what the dashboard searches for. Each topic becomes a tab.
-
-```toml
 [[topics]]
-name = "My Topic"                  # displayed as a tab
-keywords = ["keyword1", "keyword2"]  # what to search for
-negative_keywords = ["noise1"]       # optional: filter these out
-subreddits = ["relevant_sub"]        # optional: specific subreddits
+name = "Game Dev"
+keywords = [
+    "game engine", "procedural generation", "physics simulation",
+    "Unreal Engine", "Unity", "Godot", "shader",
+]
 ```
 
 **Tips:**
 - Use specific phrases like `"gaussian splatting"` not just `"3D"`
-- More keywords = more results. 10-20 keywords per topic works well.
-- Add `negative_keywords` to filter out noise (e.g., `"crypto"` if you're tracking finance ML)
+- 10-20 keywords per topic works well
+- 3-6 topics is the sweet spot
+- Add `negative_keywords = ["crypto", "stock"]` to filter out noise (optional)
+
+### 3. Run it
+
+**Windows:** Double-click `run.bat`
+
+**Mac/Linux:** Double-click `run.sh` (or open Terminal and run `./run.sh`)
+
+That's it. The script installs everything automatically and opens the dashboard in your browser.
+
+> **Note:** You need Python installed. If you don't have it, the script will tell you where to get it — just go to [python.org/downloads](https://www.python.org/downloads/), click the big download button, and install it. On Windows, make sure to check **"Add Python to PATH"** during installation.
+
+---
+
+## What You Get
+
+- **10 sources** searched automatically — GitHub, HuggingFace, HF Daily Papers, Semantic Scholar, Hacker News, Civitai, RSS feeds, arXiv, Dev.to, and Reddit
+- **Smart scoring** — results ranked by keyword relevance, popularity (stars/downloads), and recency. Zero-relevance items are filtered out.
+- **Filter by topic, time range, or source** — all instant, no reloading
+- **Search** — full-text search across all results
+- **Watchlist** — bookmark items, add notes and tags, export to file
+- **Top Picks** — best items per topic at the top of the page
+
+To update your results, just run the script again. It caches results for 1 hour so repeated runs are fast.
+
+---
 
 ## Optional: API Keys
 
-The dashboard works without any API keys. But you can optionally add them for better results:
+Everything works without API keys. But you can optionally add them for better results:
 
-| Key | What it does | How to get it |
-|-----|-------------|---------------|
-| `GITHUB_TOKEN` | Raises GitHub rate limit from 60 to 5,000 requests/hour | [github.com/settings/tokens](https://github.com/settings/tokens) (no permissions needed) |
-| `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` | Enables the Reddit source | [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) (select "script") |
+| Key | What it does | How to get it (free) |
+|-----|-------------|---------------------|
+| `GITHUB_TOKEN` | More GitHub results (raises rate limit from 60 to 5,000/hr) | [github.com/settings/tokens](https://github.com/settings/tokens) — click "Generate new token", no permissions needed |
+| `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` | Enables the Reddit source | [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) — click "create app", select "script" |
 
-Copy `.env.example` to `.env` and fill in your keys:
+To use them: copy `.env.example` to `.env` and fill in your keys.
+
+---
+
+## Sources
+
+| Source | What it finds | On by default |
+|--------|--------------|:---:|
+| GitHub | Repos | Yes |
+| HuggingFace | Models, datasets, spaces | Yes |
+| HF Daily Papers | Curated ML papers | Yes |
+| Semantic Scholar | Academic papers with citations | Yes |
+| Hacker News | Tech discussions and links | Yes |
+| Civitai | Stable Diffusion models, LoRAs | Yes |
+| RSS Feeds | AI/ML blogs (OpenAI, Google, Anthropic, etc.) | Yes |
+| arXiv | Research papers (high volume) | No |
+| Dev.to | Developer articles | No |
+| Reddit | Subreddit posts (needs API key) | No |
+
+Toggle any source on/off using the checkboxes in the dashboard.
+
+---
+
+## Advanced
+
+<details>
+<summary>Command-line options</summary>
 
 ```bash
-cp .env.example .env
+python dashboard.py              # fetch all, generate dashboard
+python dashboard.py --no-cache   # force re-fetch everything
+python dashboard.py --serve      # start local server with refresh button
+python dashboard.py --port 8080  # custom server port
 ```
 
-## Refresh Button
+</details>
 
-When you run the dashboard with `--serve`, you get a local server with a refresh button:
+<details>
+<summary>Refresh button</summary>
 
-```bash
-python dashboard.py --serve
-```
+Run with `python dashboard.py --serve` to get a local server at `http://localhost:5111`. The dashboard will have a working Refresh button that fetches fresh data — usable once per day.
 
-Then open `http://localhost:5111`. The refresh button fetches fresh data from all sources — you can use it once per day.
+Without `--serve`, the refresh button won't work (it's a static HTML file). Just re-run the script instead.
 
-Without `--serve`, just re-run `python dashboard.py` whenever you want fresh data.
+</details>
 
-## Weekly Digest
+<details>
+<summary>Weekly digest</summary>
 
 Generate a plain English summary of what's new:
 
@@ -96,55 +138,45 @@ Generate a plain English summary of what's new:
 python digest.py
 ```
 
-Outputs to `data/digests/digest_YYYY-MM-DD.md`. Set up a cron job to run it weekly:
+Outputs to `data/digests/digest_YYYY-MM-DD.md`. To automate it weekly (Mac/Linux):
 
 ```bash
-# Every Monday at 8am
-0 8 * * 1 cd /path/to/discovery-dashboard && python digest.py
+# Add to crontab — runs every Monday at 8am
+0 8 * * 1 cd /path/to/discovery-dashboard && .venv/bin/python digest.py
 ```
 
-## Sources
+</details>
 
-| Source | What it finds | Default |
-|--------|--------------|---------|
-| GitHub | Trending repos | ON |
-| HuggingFace | Models, datasets, spaces | ON |
-| HF Daily Papers | Curated ML papers | ON |
-| Semantic Scholar | Academic papers with citation data | ON |
-| Hacker News | Tech discussions | ON |
-| Civitai | Stable Diffusion models, LoRAs | ON |
-| RSS Feeds | AI/ML blog posts (OpenAI, Google AI, Anthropic, etc.) | ON |
-| arXiv | Research papers (large volume) | OFF |
-| Dev.to | Developer articles | OFF |
-| Reddit | Subreddit posts (requires API key) | OFF |
+<details>
+<summary>Reddit subreddits</summary>
 
-Toggle sources on/off using the checkboxes in the dashboard.
+Add `subreddits` to any topic in `topics.toml`:
 
-## How Scoring Works
+```toml
+[[topics]]
+name = "Game Dev"
+keywords = ["game engine", "procedural generation"]
+subreddits = ["gamedev", "indiegaming", "proceduralgeneration"]
+```
 
-Each result gets a score based on three factors:
+Requires Reddit API keys (see API Keys section above).
 
-- **Relevance** — how many of your keywords match (title matches count 2x)
-- **Popularity** — stars, downloads, likes, points (with diminishing returns)
+</details>
+
+<details>
+<summary>How scoring works</summary>
+
+Each result gets a score from three factors:
+
+- **Relevance** — how many of your keywords match (title matches count 2x, diminishing returns via sqrt)
+- **Popularity** — stars, downloads, likes, points (capped to prevent domination)
 - **Recency** — bonus for items published in the last 6 months
 
-The formula is multiplicative: `relevance x (1 + popularity + recency)`. Items with zero keyword relevance are filtered out entirely, so you only see things that match your interests.
+Formula: `relevance × (1 + popularity + recency)`. Items with zero keyword relevance are filtered out entirely.
 
-## Project Structure
+</details>
 
-```
-discovery-dashboard/
-├── topics.toml          # YOUR config — edit this
-├── dashboard.py         # main entry point
-├── sources/             # one module per data source
-├── scoring.py           # relevance + popularity + recency scoring
-├── cache.py             # local JSON cache (1-hour TTL)
-├── render.py            # HTML dashboard generator
-├── digest.py            # weekly digest generator
-├── output/
-│   └── dashboard.html   # generated dashboard (open in browser)
-└── cache/               # auto-generated, gitignored
-```
+---
 
 ## License
 
