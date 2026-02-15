@@ -14,18 +14,20 @@ Click the green **Code** button above → **Download ZIP** → unzip the folder.
 
 ### 2. Pick your topics
 
-Open `topics.toml` in any text editor (Notepad, TextEdit, VS Code — anything works). You'll see example topics like this:
+Open `topics.toml` in any text editor (Notepad, TextEdit, VS Code — anything works). Each `[[topics]]` block becomes a tab in your dashboard. All you need is a name:
 
 ```toml
 [[topics]]
-name = "AI/ML Tools"
-keywords = [
-    "RAG", "retrieval augmented generation", "vector database",
-    "LangChain", "agent framework", "fine-tuning", "LoRA",
-]
+name = "Robotics"
+
+[[topics]]
+name = "Game Dev"
+
+[[topics]]
+name = "Climate Tech"
 ```
 
-Change these to whatever you're interested in. Delete the examples, add your own. Each `[[topics]]` block becomes a tab in your dashboard. For example:
+That's it — the dashboard will search all sources for those terms. You can optionally add keywords for better results (more keywords = more results and better filtering):
 
 ```toml
 [[topics]]
@@ -34,19 +36,11 @@ keywords = [
     "robot learning", "reinforcement learning", "sim-to-real",
     "manipulation", "navigation", "embodied AI",
 ]
-
-[[topics]]
-name = "Game Dev"
-keywords = [
-    "game engine", "procedural generation", "physics simulation",
-    "Unreal Engine", "Unity", "Godot", "shader",
-]
 ```
 
 **Tips:**
-- Use specific phrases like `"gaussian splatting"` not just `"3D"`
-- 10-20 keywords per topic works well
 - 3-6 topics is the sweet spot
+- Keywords are optional but recommended for broad topics
 - Add `negative_keywords = ["crypto", "stock"]` to filter out noise (optional)
 
 ### 3. Run it

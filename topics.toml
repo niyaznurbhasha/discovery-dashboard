@@ -2,29 +2,20 @@
 #  Your Discovery Topics
 # =============================================================================
 #
-#  Edit this file to track what YOU care about.
 #  Each [[topics]] block becomes a tab in your dashboard.
+#  Just give it a name — that's the only thing required.
 #
-#  Just give it a name and a list of keywords — that's it.
-#  The dashboard will search GitHub, HuggingFace, arXiv, Hacker News,
-#  and more for anything matching your keywords.
-#
-#  Tips:
-#    - Use specific phrases like "gaussian splatting" not just "3D"
-#    - Add negative keywords to filter out noise (optional)
-#    - 3-6 topics is the sweet spot
+#  Adding keywords is optional but recommended: more keywords = more results
+#  and better filtering. Without keywords, the dashboard searches using
+#  just the topic name.
 #
 # =============================================================================
 
+# Simple — just a name works:
 [[topics]]
 name = "AI/ML Tools"
-keywords = [
-    "RAG", "retrieval augmented generation", "vector database",
-    "LangChain", "agent framework", "fine-tuning", "LoRA",
-    "quantization", "vLLM", "Ollama", "llama.cpp", "MLOps",
-    "prompt engineering", "LLM deployment",
-]
 
+# Better — add keywords for more results:
 [[topics]]
 name = "Computer Vision"
 keywords = [
@@ -43,7 +34,10 @@ keywords = [
     "tokenizer", "BERT", "GPT",
 ]
 
-# --- Examples you can uncomment or modify: ---
+# --- More examples you can uncomment or modify: ---
+
+# [[topics]]
+# name = "Robotics"
 
 # [[topics]]
 # name = "Robotics"

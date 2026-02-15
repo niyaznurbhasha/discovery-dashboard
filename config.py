@@ -52,9 +52,13 @@ def _load_topics() -> Dict[str, Topic]:
         negative = t.get("negative_keywords", [])
         subreddits = t.get("subreddits", [])
 
-        if not name or not keywords:
-            print(f"Warning: Skipping topic with missing name or keywords: {t}")
+        if not name:
+            print(f"Warning: Skipping topic with missing name: {t}")
             continue
+
+        # Keywords are optional — fall back to the topic name
+        if not keywords:
+            keywords = [name]
 
         slug = _slugify(name)
         # Use first 8 keywords as search queries (shorter, for API searches)
