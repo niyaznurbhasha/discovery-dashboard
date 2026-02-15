@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Discovery Dashboard — Find trending repos, models, and papers across your interests</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+a { color: #60a5fa; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.hero {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 80px 24px 60px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero .subtitle {
+  font-size: 20px;
+  color: #94a3b8;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta {
+  display: inline-flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cta a {
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.cta .primary {
+  background: #3b82f6;
+  color: #fff;
+}
+.cta .primary:hover { background: #2563eb; text-decoration: none; }
+.cta .secondary {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+}
+.cta .secondary:hover { background: #334155; text-decoration: none; }
+
+.features {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+.feature {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px;
+}
+.feature h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #e2e8f0;
+}
+.feature p {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+.feature .icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.setup {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+.setup h2 {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 32px;
+}
+.step {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 32px;
+  align-items: flex-start;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: #3b82f6;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+.step-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.step-content p {
+  font-size: 14px;
+  color: #94a3b8;
+}
+.step-content code {
+  display: inline-block;
+  background: #0f172a;
+  border: 1px solid #334155;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'SF Mono', Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+pre {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'SF Mono', Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: #e2e8f0;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.sources {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+  text-align: center;
+}
+.sources h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.source-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.source-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: #64748b;
+  font-size: 13px;
+  border-top: 1px solid #1e293b;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Discovery Dashboard</h1>
+  <p class="subtitle">
+    A personal discovery engine that finds trending repos, models, datasets, and papers across your interests.
+    Edit one file. Run one command. Stay on top of everything.
+  </p>
+  <div class="cta">
+    <a href="https://github.com/YOUR_USERNAME/discovery-dashboard" class="primary">Get Started</a>
+    <a href="https://github.com/YOUR_USERNAME/discovery-dashboard#quick-start" class="secondary">Read the Docs</a>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feature">
+    <div class="icon">&#x1F50D;</div>
+    <h3>10 Sources, One Dashboard</h3>
+    <p>GitHub, HuggingFace, arXiv, Semantic Scholar, Hacker News, Civitai, Dev.to, RSS feeds, Reddit, and HF Daily Papers — all searched automatically.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#x2699;</div>
+    <h3>Your Topics, Your Rules</h3>
+    <p>Edit topics.toml with your interests and keywords. The dashboard searches for exactly what you care about.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#x26A1;</div>
+    <h3>Smart Scoring</h3>
+    <p>Results ranked by keyword relevance, popularity (stars/downloads), and recency. Zero-relevance items are filtered out.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#x1F4CC;</div>
+    <h3>Watchlist</h3>
+    <p>Bookmark items, add notes and tags, export to JSONL. Your watchlist is saved locally in your browser.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#x1F4E8;</div>
+    <h3>Weekly Digest</h3>
+    <p>Auto-generated plain English summary of what's new this week. Set it up as a cron job and never miss a thing.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#x1F310;</div>
+    <h3>No Server Needed</h3>
+    <p>Generates a static HTML file. Open it in any browser. No hosting, no accounts, no dependencies beyond Python.</p>
+  </div>
+</div>
+
+<div class="setup">
+  <h2>Setup in 3 Steps</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h3>Clone and install</h3>
+      <pre>git clone https://github.com/YOUR_USERNAME/discovery-dashboard.git
+cd discovery-dashboard
+pip install -r requirements.txt</pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h3>Edit your topics</h3>
+      <p>Open <code>topics.toml</code> and add your interests:</p>
+      <pre>[[topics]]
+name = "Robotics"
+keywords = [
+    "robot learning", "reinforcement learning",
+    "sim-to-real", "manipulation",
+]</pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h3>Run it</h3>
+      <pre>python dashboard.py</pre>
+      <p>Open <code>output/dashboard.html</code> in your browser. Done.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sources">
+  <h2>10 Sources Searched</h2>
+  <div class="source-grid">
+    <span class="source-badge" style="background:#24292e">GitHub</span>
+    <span class="source-badge" style="background:#ff9d00">HuggingFace</span>
+    <span class="source-badge" style="background:#8b5cf6">HF Papers</span>
+    <span class="source-badge" style="background:#1857b6">Semantic Scholar</span>
+    <span class="source-badge" style="background:#ff6600">Hacker News</span>
+    <span class="source-badge" style="background:#2563eb">Civitai</span>
+    <span class="source-badge" style="background:#059669">RSS Feeds</span>
+    <span class="source-badge" style="background:#b31b1b">arXiv</span>
+    <span class="source-badge" style="background:#0a0a0a">Dev.to</span>
+    <span class="source-badge" style="background:#ff4500">Reddit</span>
+  </div>
+</div>
+
+<div class="footer">
+  MIT License &middot; Built with Python
+</div>
+
+</body>
+</html>

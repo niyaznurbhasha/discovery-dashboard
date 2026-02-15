@@ -1,0 +1,5 @@
+huggingface_hub
+requests
+feedparser
+praw
+rich

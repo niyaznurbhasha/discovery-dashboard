@@ -1,0 +1,68 @@
+# =============================================================================
+#  Your Discovery Topics
+# =============================================================================
+#
+#  Edit this file to track what YOU care about.
+#  Each [[topics]] block becomes a tab in your dashboard.
+#
+#  Just give it a name and a list of keywords — that's it.
+#  The dashboard will search GitHub, HuggingFace, arXiv, Hacker News,
+#  and more for anything matching your keywords.
+#
+#  Tips:
+#    - Use specific phrases like "gaussian splatting" not just "3D"
+#    - Add negative keywords to filter out noise (optional)
+#    - 3-6 topics is the sweet spot
+#
+# =============================================================================
+
+[[topics]]
+name = "AI/ML Tools"
+keywords = [
+    "RAG", "retrieval augmented generation", "vector database",
+    "LangChain", "agent framework", "fine-tuning", "LoRA",
+    "quantization", "vLLM", "Ollama", "llama.cpp", "MLOps",
+    "prompt engineering", "LLM deployment",
+]
+
+[[topics]]
+name = "Computer Vision"
+keywords = [
+    "object detection", "image segmentation", "3D reconstruction",
+    "gaussian splatting", "NeRF", "depth estimation",
+    "video generation", "stable diffusion", "ControlNet",
+    "image generation", "diffusion model",
+]
+
+[[topics]]
+name = "NLP"
+keywords = [
+    "large language model", "transformer", "text generation",
+    "sentiment analysis", "named entity recognition",
+    "question answering", "summarization", "embeddings",
+    "tokenizer", "BERT", "GPT",
+]
+
+# --- Examples you can uncomment or modify: ---
+
+# [[topics]]
+# name = "Robotics"
+# keywords = [
+#     "robot learning", "reinforcement learning", "sim-to-real",
+#     "manipulation", "navigation", "embodied AI",
+# ]
+# negative_keywords = ["stock trading", "crypto"]
+
+# [[topics]]
+# name = "Audio & Music"
+# keywords = [
+#     "music generation", "text-to-speech", "voice cloning",
+#     "audio synthesis", "sound design", "source separation",
+# ]
+
+# [[topics]]
+# name = "Healthcare AI"
+# keywords = [
+#     "medical AI", "drug discovery", "clinical", "radiology",
+#     "electronic health records", "biomarker", "wearable",
+# ]
